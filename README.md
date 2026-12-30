@@ -41,18 +41,29 @@
         ├── lan_groth21_r0_r1/
         ├── lan_cgdkg_r0/
         └── wan_100m_rtt20_r0/
+└── third_party/                    # Git Submodules（固定 commit，不直接拷贝源码）
+    ├── groth21-rs/                 # alinush/groth21-rs @ 018c2a9
+    └── cgdkg_artifact/             # alinush/cgdkg_artifact @ 387b327
 ```
 
-## 3. 上游基线仓库版本（Pinned Commits）
+## 3. 上游基线源码（Git Submodules）
 
-| 方案 | 仓库 | Commit |
-| :--- | :--- | :--- |
-| **Groth21 (`ℓ = 16`)** | `alinush/groth21-rs` | `018c2a9` |
-| **cgDKG / cgVSS** | `alinush/cgdkg_artifact` (`classgroup::pvss`, `blstrs` backend) | `387b327` |
-| **Chunky (`ℓ = 32`)** | `alinush/aptos-core` (`alin/chunky-blstrs`) | `eb5f287a` |
-| **Golden (miden)** | `alinush/golden-dkg` | `b2a5d3c` |
-| **Golden (fy)** | `alinush/fy` | `0bf670b` |
-| **`[GHL21e]`** | `alinush/cpp-lwevss` | `a40befa` |
+本仓库通过 `third_party/` 下的 Git Submodule 固定上游仓库到实验使用的精确 commit（**未修改上游任何源码**；构建时外挂 `worker_dkg_*.rs` 为 `--example dkg_worker` 编译）：
+
+| 方案 | 路径 | 仓库 | Commit |
+| :--- | :--- | :--- | :--- |
+| **Groth21 (`ℓ = 16`)** | `third_party/groth21-rs` | [`alinush/groth21-rs`](https://github.com/alinush/groth21-rs) | `018c2a9` |
+| **cgDKG** | `third_party/cgdkg_artifact` | [`alinush/cgdkg_artifact`](https://github.com/alinush/cgdkg_artifact) (`classgroup::pvss`, `blstrs` backend) | `387b327` |
+
+一键拉齐源码：
+
+```bash
+# 首次克隆
+git clone --recursive https://github.com/kase113/dkgnet.git
+
+# 已有仓库初始化/同步子模块
+git submodule update --init --recursive
+```
 
 ## 4. 快速复现
 
@@ -76,10 +87,9 @@ export AccessKeySecret="<your-sk>"
 
 ```bash
 python3 experiments/dkg_net/build_slim_image.py
-python3 experiments/dkg_net/dkg_cluster.py launch --n 256 --zones cn-shenzhen-c,cn-shenzhen-d
-python3 experiments/dkg_net/dkg_cluster.py build
+python3 experiments/dkg_net/dkg_cluster.py launch --workers 256 --spot --zones cn-shenzhen-c,cn-shenzhen-d
+python3 experiments/dkg_net/dkg_cluster.py deploy
 python3 experiments/dkg_net/dkg_cluster.py verify
-python3 experiments/dkg_net/dkg_cluster.py run --schemes groth21_l16,cgdkg --net lan_1000m_rtt0 --repeats 1
-python3 experiments/dkg_net/dkg_cluster.py run --schemes groth21_l16,cgdkg --net wan_100m_rtt20 --repeats 1
+python3 experiments/dkg_net/dkg_cluster.py run-dkg-suite --profiles lan_1000m_rtt0,wan_100m_rtt20 --schemes groth21_l16,cgdkg --repeats 1
 python3 experiments/dkg_net/dkg_cluster.py destroy
 ```

@@ -1,0 +1,6 @@
+[submodule "third_party/groth21-rs"]
+	path = third_party/groth21-rs
+	url = https://github.com/alinush/groth21-rs.git
+[submodule "third_party/cgdkg_artifact"]
+	path = third_party/cgdkg_artifact
+	url = https://github.com/alinush/cgdkg_artifact.git
