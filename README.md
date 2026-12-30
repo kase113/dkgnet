@@ -83,5 +83,3 @@ python3 experiments/dkg_net/dkg_cluster.py run --schemes groth21_l16,cgdkg --net
 python3 experiments/dkg_net/dkg_cluster.py run --schemes groth21_l16,cgdkg --net wan_100m_rtt20 --repeats 1
 python3 experiments/dkg_net/dkg_cluster.py destroy
 ```
-
-*注：本地实验报告（`reports/` 与内部草稿文档）已通过 `.gitignore` 排除，仅保留代码、配置模板与原始测试结果。*
