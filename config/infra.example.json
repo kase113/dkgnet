@@ -1,0 +1,15 @@
+{
+  "region": "cn-shenzhen",
+  "vpc_id": "vpc-<your-vpc-id>",
+  "vswitches": {
+    "cn-shenzhen-c": { "id": "vsw-<your-vswitch-c-id>" },
+    "cn-shenzhen-d": { "id": "vsw-<your-vswitch-d-id>" }
+  },
+  "ctrl_sg_id": "sg-<your-controller-security-group-id>",
+  "worker_sg_id": "sg-<your-worker-security-group-id>",
+  "key_pair_name": "<your-aliyun-keypair-name>",
+  "pem_path": "/path/to/<your-key>.pem",
+  "custom_image_id": "m-<your-controller-image-id>",
+  "slim_worker_image_id": "m-<your-slim-worker-image-id>",
+  "slim_worker_image_name": "pvss-x86-worker-slim-v1"
+}

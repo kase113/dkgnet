@@ -1,0 +1,32 @@
+[
+  [
+    0,
+    "cn-shenzhen-c",
+    "System time     : 0.000264718 seconds slow of NTP time"
+  ],
+  [
+    1,
+    "cn-shenzhen-c",
+    "System time     : 0.000291058 seconds fast of NTP time"
+  ],
+  [
+    2,
+    "cn-shenzhen-c",
+    "System time     : 0.000292174 seconds fast of NTP time"
+  ],
+  [
+    3,
+    "cn-shenzhen-c",
+    "System time     : 0.000100247 seconds slow of NTP time"
+  ],
+  [
+    4,
+    "cn-shenzhen-c",
+    "System time     : 0.001061272 seconds fast of NTP time"
+  ],
+  [
+    5,
+    "cn-shenzhen-c",
+    "System time     : 0.000567774 seconds fast of NTP time"
+  ]
+]

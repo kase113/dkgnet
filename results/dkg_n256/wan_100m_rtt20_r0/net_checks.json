@@ -1,0 +1,30 @@
+[
+  {
+    "profile": "wan_100m_rtt20",
+    "cfg_bw_mbps": 100,
+    "cfg_rtt_ms": 20.0,
+    "same_az_ping": {
+      "min_ms": 20.133,
+      "avg_ms": 20.181,
+      "max_ms": 20.301,
+      "mdev_ms": 0.055,
+      "loss_pct": 0
+    },
+    "cross_az_ping": {
+      "min_ms": 21.625,
+      "avg_ms": 21.646,
+      "max_ms": 21.719,
+      "mdev_ms": 0.032,
+      "loss_pct": 0
+    },
+    "ctrl_ping": {
+      "min_ms": 0.11,
+      "avg_ms": 0.126,
+      "max_ms": 0.156,
+      "mdev_ms": 0.017,
+      "loss_pct": 0
+    },
+    "cross_az_fwd_mbps": 98.01,
+    "cross_az_rev_mbps": 98.28
+  }
+]

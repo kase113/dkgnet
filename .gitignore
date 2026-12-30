@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Rust / C++ build artifacts
+target/
+build/
+*.o
+*.so
+
+# Secrets, SSH keys, cloud state & local configs
+*.pem
+*.key
+.env
+.env.*
+*infra.json
+!config/infra.example.json
+active_*cluster*.json
+
+# Office temp files & local reports (kept locally, not pushed)
+~$*.docx
+~$*.xlsx
+*.tmp
+/PVSS_DKG_实验报告.docx
+/reports/

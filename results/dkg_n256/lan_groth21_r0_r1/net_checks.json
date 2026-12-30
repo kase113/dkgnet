@@ -1,0 +1,30 @@
+[
+  {
+    "profile": "lan_1000m_rtt0",
+    "cfg_bw_mbps": 1000,
+    "cfg_rtt_ms": 0.0,
+    "same_az_ping": {
+      "min_ms": 0.13,
+      "avg_ms": 0.194,
+      "max_ms": 0.365,
+      "mdev_ms": 0.082,
+      "loss_pct": 0
+    },
+    "cross_az_ping": {
+      "min_ms": 1.599,
+      "avg_ms": 1.644,
+      "max_ms": 1.719,
+      "mdev_ms": 0.038,
+      "loss_pct": 0
+    },
+    "ctrl_ping": {
+      "min_ms": 0.093,
+      "avg_ms": 0.12,
+      "max_ms": 0.146,
+      "mdev_ms": 0.021,
+      "loss_pct": 0
+    },
+    "cross_az_fwd_mbps": 991.66,
+    "cross_az_rev_mbps": 991.91
+  }
+]
